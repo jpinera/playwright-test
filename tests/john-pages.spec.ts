@@ -1,5 +1,9 @@
 import { test, expect } from './auth-utils';
 
+test.use({
+  storageState: 'john-auth.json',
+});
+
 test.slow();
 test('can authenticate a specific user', async ({ getUserPage }) => {
   // Call the getUserPage fixture with users signin info to get authenticated session for user
@@ -14,5 +18,4 @@ test('can authenticate a specific user', async ({ getUserPage }) => {
   await expect(customUserPage.getByRole('heading', { name: 'Add Stuff' })).toBeVisible();
   await customUserPage.getByRole('link', { name: 'List Stuff' }).click();
   await expect(customUserPage.getByRole('heading', { name: 'Stuff' })).toBeVisible();
-
 });
